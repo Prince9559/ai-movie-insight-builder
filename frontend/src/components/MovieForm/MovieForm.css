@@ -1,0 +1,16 @@
+.form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px;
+}
+
+.form input {
+  padding: 10px;
+  width: 250px;
+}
+
+.form button {
+  padding: 10px 15px;
+  cursor: pointer;
+}

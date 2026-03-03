@@ -1,0 +1,50 @@
+.card {
+  background: white;
+  color: black;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 220px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.summary {
+  margin-top: 20px;
+  background: #f3f4f6;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.sentiment {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.sentiment.Positive {
+  background-color: #16a34a;
+  color: white;
+}
+
+.sentiment.Mixed {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.sentiment.Negative {
+  background-color: #dc2626;
+  color: white;
+}
