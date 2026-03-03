@@ -1,17 +1,26 @@
-const BASE_URL = "http://localhost:5000/api/movie";
+
+
+const BASE_URL = process.env.REACT_APP_BASE_URL || "http://localhost:5000";
 
 export const fetchMovie = async (imdbID) => {
-  const response = await fetch(BASE_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ imdbID }),
-  });
+  try {
+    const response = await fetch(`${BASE_URL}/api/movie`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ imdbID }),
+    });
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch movie");
+    if (!response.ok) {
+       
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || "Failed to fetch movie");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("API Error:", error.message);
+    throw error; 
   }
-
-  return response.json();
 };
